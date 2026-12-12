@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MINE GUARD – Control room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar glass" id="sidebar">
+    <div class="brand"><span class="logo-dot"></span><h1>MINE GUARD</h1></div>
+    <nav id="nav"></nav>
+    <button class="btn ghost" id="logout"><i data-lucide="log-out"></i><span>Sign out</span></button>
+  </aside>
+  <div class="main">
+    <header class="topbar glass">
+      <button class="btn ghost icon-only" id="menuBtn" aria-label="Menu"><i data-lucide="menu"></i></button>
+      <h2 id="pageTitle"></h2>
+      <div class="top-right">
+        <span class="pill" id="gwPill"><span class="dot"></span><span>Gateway: connecting</span></span>
+        <button class="btn ghost icon-only" id="muteBtn" aria-label="Toggle alert sound"><i data-lucide="volume-2"></i></button>
+        <button class="btn ghost icon-only" id="themeBtn" aria-label="Toggle theme"><i data-lucide="sun-moon"></i></button>
+      </div>
+    </header>
+    <div id="banner" class="banner" hidden></div>
+    <main id="view"></main>
+  </div>
+</div>
+<div id="toasts" aria-live="assertive"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

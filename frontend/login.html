@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MINE GUARD – Admin sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+<main class="login-card glass">
+  <div class="brand"><span class="logo-dot"></span><h1>MINE GUARD</h1></div>
+  <p class="muted">Sign in to the control room</p>
+  <form id="loginForm" novalidate>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <p id="loginError" class="error" role="alert" hidden></p>
+    <button class="btn primary" type="submit">Sign in</button>
+  </form>
+</main>
+<script src="config.js"></script>
+<script>
+/* Authenticates against POST {API_BASE_URL}/auth/login -> { token }. No credentials live in this file. */
+const { API_BASE_URL } = window.MINEGUARD_CONFIG;
+const form = document.getElementById("loginForm"), err = document.getElementById("loginError");
+if (sessionStorage.getItem("mg_token")) location.replace("index.html");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault(); err.hidden = true;
+  const btn = form.querySelector("button"); btn.disabled = true; btn.textContent = "Signing in…";
+  try {
+    const res = await fetch(API_BASE_URL + "/auth/login", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: form.email.value.trim(), password: form.password.value })
+    });
+    if (!res.ok) throw new Error(res.status === 401 ? "Email or password is incorrect." : "Server returned " + res.status + ".");
+    const { token } = await res.json();
+    if (!token) throw new Error("The server did not return a token.");
+    sessionStorage.setItem("mg_token", token);
+    location.replace("index.html");
+  } catch (ex) {
+    err.textContent = ex instanceof TypeError ? "Cannot reach the backend. Check API_BASE_URL in config.js." : ex.message;
+    err.hidden = false; btn.disabled = false; btn.textContent = "Sign in";
+  }
+});
+</script>
+</body>
+</html>
